@@ -1,0 +1,141 @@
+{
+  "format": "misleep-health-json",
+  "version": 1,
+  "testOnly": true,
+  "source": "TEST-all-health-fixture",
+  "records": [
+    {
+      "id": "steps-1", "type": "steps", "test": true,
+      "start": "2025-03-02T00:00:00+08:00", "end": "2025-03-02T23:59:00+08:00",
+      "count": 4321,
+      "notes": "TEST - MiSleep Bridge synthetic steps"
+    },
+    {
+      "id": "hr-1", "type": "heart_rate", "test": true,
+      "start": "2025-03-02T00:00:00+08:00", "end": "2025-03-02T23:59:00+08:00",
+      "samples": [
+        {"time": "2025-03-02T08:00:00+08:00", "bpm": 72},
+        {"time": "2025-03-02T12:00:00+08:00", "bpm": 78},
+        {"time": "2025-03-02T18:00:00+08:00", "bpm": 70}
+      ],
+      "notes": "TEST - MiSleep Bridge synthetic heart rate"
+    },
+    {
+      "id": "rhr-1", "type": "resting_heart_rate", "test": true,
+      "time": "2025-03-02T06:00:00+08:00", "bpm": 58,
+      "notes": "TEST - MiSleep Bridge synthetic resting heart rate"
+    },
+    {
+      "id": "active-cal-1", "type": "active_calories", "test": true,
+      "start": "2025-03-02T00:00:00+08:00", "end": "2025-03-02T23:59:00+08:00",
+      "kcal": 350,
+      "notes": "TEST - MiSleep Bridge synthetic active calories"
+    },
+    {
+      "id": "total-cal-1", "type": "total_calories", "test": true,
+      "start": "2025-03-02T00:00:00+08:00", "end": "2025-03-02T23:59:00+08:00",
+      "kcal": 1800,
+      "notes": "TEST - MiSleep Bridge synthetic total calories"
+    },
+    {
+      "id": "distance-1", "type": "distance", "test": true,
+      "start": "2025-03-02T00:00:00+08:00", "end": "2025-03-02T23:59:00+08:00",
+      "meters": 5200,
+      "notes": "TEST - MiSleep Bridge synthetic distance"
+    },
+    {
+      "id": "spo2-1", "type": "oxygen_saturation", "test": true,
+      "time": "2025-03-02T07:30:00+08:00", "percent": 98,
+      "notes": "TEST - MiSleep Bridge synthetic oxygen saturation"
+    },
+    {
+      "id": "resp-1", "type": "respiratory_rate", "test": true,
+      "time": "2025-03-02T07:00:00+08:00", "breathsPerMinute": 14,
+      "notes": "TEST - MiSleep Bridge synthetic respiratory rate"
+    },
+    {
+      "id": "temp-1", "type": "body_temperature", "test": true,
+      "time": "2025-03-02T07:00:00+08:00", "celsius": 36.5,
+      "notes": "TEST - MiSleep Bridge synthetic body temperature"
+    },
+    {
+      "id": "weight-1", "type": "weight", "test": true,
+      "time": "2025-03-02T07:10:00+08:00", "kg": 65.2,
+      "notes": "TEST - MiSleep Bridge synthetic weight"
+    },
+    {
+      "id": "height-1", "type": "height", "test": true,
+      "time": "2025-03-02T07:10:00+08:00", "meters": 1.72,
+      "notes": "TEST - MiSleep Bridge synthetic height"
+    },
+    {
+      "id": "fat-1", "type": "body_fat", "test": true,
+      "time": "2025-03-02T07:12:00+08:00", "percent": 18.5,
+      "notes": "TEST - MiSleep Bridge synthetic body fat"
+    },
+    {
+      "id": "bmr-1", "type": "basal_metabolic_rate", "test": true,
+      "time": "2025-03-02T07:15:00+08:00", "watts": 78,
+      "notes": "TEST - MiSleep Bridge synthetic basal metabolic rate"
+    },
+    {
+      "id": "exercise-1", "type": "exercise", "test": true,
+      "start": "2025-03-02T18:00:00+08:00", "end": "2025-03-02T18:45:00+08:00",
+      "exerciseType": "running", "title": "TEST - synthetic running",
+      "notes": "TEST - MiSleep Bridge synthetic exercise session"
+    },
+    {
+      "id": "hydration-1", "type": "hydration", "test": true,
+      "start": "2025-03-02T09:00:00+08:00", "end": "2025-03-02T09:10:00+08:00",
+      "liters": 0.5,
+      "notes": "TEST - MiSleep Bridge synthetic hydration"
+    },
+    {
+      "id": "bp-1", "type": "blood_pressure", "test": true,
+      "time": "2025-03-02T08:00:00+08:00", "systolic": 118, "diastolic": 76,
+      "notes": "TEST - MiSleep Bridge synthetic blood pressure"
+    },
+    {
+      "id": "glucose-1", "type": "blood_glucose", "test": true,
+      "time": "2025-03-02T06:30:00+08:00", "mmolPerLiter": 5.2,
+      "notes": "TEST - MiSleep Bridge synthetic blood glucose"
+    },
+    {
+      "id": "floors-1", "type": "floors", "test": true,
+      "start": "2025-03-02T00:00:00+08:00", "end": "2025-03-02T23:59:00+08:00",
+      "floors": 12,
+      "notes": "TEST - MiSleep Bridge synthetic floors"
+    },
+    {
+      "id": "speed-1", "type": "speed", "test": true,
+      "start": "2025-03-02T18:00:00+08:00", "end": "2025-03-02T18:45:00+08:00",
+      "samples": [
+        {"time": "2025-03-02T18:05:00+08:00", "metersPerSecond": 2.8},
+        {"time": "2025-03-02T18:20:00+08:00", "metersPerSecond": 3.1}
+      ],
+      "notes": "TEST - MiSleep Bridge synthetic speed"
+    },
+    {
+      "id": "power-1", "type": "power", "test": true,
+      "start": "2025-03-02T18:00:00+08:00", "end": "2025-03-02T18:45:00+08:00",
+      "samples": [
+        {"time": "2025-03-02T18:05:00+08:00", "watts": 200},
+        {"time": "2025-03-02T18:20:00+08:00", "watts": 240}
+      ],
+      "notes": "TEST - MiSleep Bridge synthetic power"
+    },
+    {
+      "id": "sleep-1", "type": "sleep", "test": true,
+      "start": "2025-03-02T00:30:00+08:00", "end": "2025-03-02T01:30:00+08:00",
+      "title": "TEST - synthetic sleep session",
+      "stages": [
+        {"start": "2025-03-02T00:30:00+08:00", "end": "2025-03-02T00:40:00+08:00", "type": "AWAKE"},
+        {"start": "2025-03-02T00:40:00+08:00", "end": "2025-03-02T01:00:00+08:00", "type": "LIGHT"},
+        {"start": "2025-03-02T01:00:00+08:00", "end": "2025-03-02T01:15:00+08:00", "type": "DEEP"},
+        {"start": "2025-03-02T01:15:00+08:00", "end": "2025-03-02T01:25:00+08:00", "type": "REM"},
+        {"start": "2025-03-02T01:25:00+08:00", "end": "2025-03-02T01:30:00+08:00", "type": "AWAKE"}
+      ],
+      "notes": "TEST - MiSleep Bridge synthetic sleep session"
+    }
+  ]
+}

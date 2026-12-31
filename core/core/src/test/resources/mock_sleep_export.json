@@ -1,0 +1,75 @@
+{
+  "format": "misleep-sleep-json",
+  "version": 1,
+  "source": "mock-test",
+  "exportedAt": "2025-03-02T10:00:00+08:00",
+  "sessions": [
+    {
+      "id": "mock-sleep-1",
+      "start": "2025-03-01T01:00:00+08:00",
+      "end": "2025-03-01T02:30:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "updatedAt": "2025-03-02T10:00:00+08:00",
+      "title": "TEST - MiSleep Bridge synthetic sleep session",
+      "notes": "SYNTHETIC TEST DATA - NOT REAL SLEEP - safe to delete",
+      "stages": [
+        {
+          "start": "2025-03-01T01:00:00+08:00",
+          "end": "2025-03-01T01:10:00+08:00",
+          "type": "AWAKE"
+        },
+        {
+          "start": "2025-03-01T01:10:00+08:00",
+          "end": "2025-03-01T01:40:00+08:00",
+          "type": "LIGHT"
+        },
+        {
+          "start": "2025-03-01T01:40:00+08:00",
+          "end": "2025-03-01T02:05:00+08:00",
+          "type": "DEEP"
+        },
+        {
+          "start": "2025-03-01T02:05:00+08:00",
+          "end": "2025-03-01T02:25:00+08:00",
+          "type": "REM"
+        },
+        {
+          "start": "2025-03-01T02:25:00+08:00",
+          "end": "2025-03-01T02:30:00+08:00",
+          "type": "AWAKE"
+        }
+      ]
+    },
+    {
+      "id": "mock-sleep-2",
+      "start": "2025-03-02T00:00:00+08:00",
+      "end": "2025-03-02T01:00:00+08:00",
+      "timezone": "Asia/Shanghai",
+      "updatedAt": "2025-03-02T10:00:00+08:00",
+      "title": "TEST - MiSleep Bridge second synthetic sleep session",
+      "notes": "SYNTHETIC TEST DATA - NOT REAL SLEEP - safe to delete",
+      "stages": [
+        {
+          "start": "2025-03-02T00:00:00+08:00",
+          "end": "2025-03-02T00:20:00+08:00",
+          "type": "LIGHT"
+        },
+        {
+          "start": "2025-03-02T00:20:00+08:00",
+          "end": "2025-03-02T00:40:00+08:00",
+          "type": "DEEP"
+        },
+        {
+          "start": "2025-03-02T00:40:00+08:00",
+          "end": "2025-03-02T00:55:00+08:00",
+          "type": "REM"
+        },
+        {
+          "start": "2025-03-02T00:55:00+08:00",
+          "end": "2025-03-02T01:00:00+08:00",
+          "type": "AWAKE"
+        }
+      ]
+    }
+  ]
+}

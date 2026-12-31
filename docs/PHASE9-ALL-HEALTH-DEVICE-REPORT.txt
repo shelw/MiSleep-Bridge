@@ -1,0 +1,33 @@
+=== MiSleep Bridge 0.9.0 all-health UI sync (TEST) ===
+checkedAt=2026-12-20T13:30:31.833134+08:00
+format=misleep-health-json version=1 source=TEST-all-health-fixture
+records=21 parseErrors=0
+preExistingTestRecordsDeleted=0
+firstPassWritten=21 firstPassErrors=0
+secondPassSkipped=21 secondPassWouldWrite=0
+readback=21 expected=21 readbackOk=true
+readback.steps=1
+readback.heart_rate=1
+readback.resting_heart_rate=1
+readback.active_calories=1
+readback.total_calories=1
+readback.distance=1
+readback.oxygen_saturation=1
+readback.respiratory_rate=1
+readback.body_temperature=1
+readback.weight=1
+readback.height=1
+readback.body_fat=1
+readback.basal_metabolic_rate=1
+readback.exercise=1
+readback.hydration=1
+readback.blood_pressure=1
+readback.blood_glucose=1
+readback.floors=1
+readback.speed=1
+readback.power=1
+readback.sleep=1
+cleanupDeleted=21 leftover=0
+firstOk=true secondOk=true
+SUCCESS=true
+written=21 skipped=21 errors=0 durationMs=417

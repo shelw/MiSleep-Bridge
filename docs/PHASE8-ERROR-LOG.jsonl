@@ -1,0 +1,2 @@
+{"time":"2026-12-20T03:51:01.316059Z","code":"PARSE_ERROR","sourceId":"mock-error-test","recordId":"mock-error-1","retryable":false,"message":"stages[1].type 'UNKNOWN' must be one of AWAKE, LIGHT, DEEP, REM"}
+{"time":"2026-12-20T03:51:01.316858Z","code":"PARSE_ERROR","sourceId":"mock-error-test","recordId":"mock-error-2","retryable":false,"message":"stage DEEP ends at 2025-03-05T17:40:00Z after next stage REM starts at 2025-03-05T17:30:00Z"}

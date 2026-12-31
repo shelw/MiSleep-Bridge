@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Fill these only after Xiaomi approves the application and the
+      Mi Fitness HealthKit service. Never put client_secret in the APK.
+    -->
+    <string name="xiaomi_oauth_client_id" translatable="false"></string>
+    <string name="xiaomi_oauth_redirect_uri" translatable="false"></string>
+    <string name="xiaomi_oauth_scope" translatable="false"></string>
+    <string name="xiaomi_oauth_token_exchange_url" translatable="false"></string>
+    <string name="xiaomi_healthkit_app_id" translatable="false"></string>
+</resources>

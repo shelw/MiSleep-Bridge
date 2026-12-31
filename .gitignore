@@ -1,0 +1,23 @@
+# Build outputs
+build/
+**/build/
+*.apk
+*.idsig
+*.class
+*.dex
+
+# Gradle / Kotlin caches (core project)
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
