@@ -2,7 +2,7 @@
 
 ## 实际文件
 
-- 文件：`20261220_2813688987_MiFitness_c3_data_copy.zip`
+- 文件：`20261220_<uid>_MiFitness_c3_data_copy.zip`
 - 大小：10.03 MB；ZIP 条目：35 个
 - 加密：ZipCrypto（`flag_bits & 1`，非 WinZip AES）；压缩方法 deflate
 - 主表 `hlth_center_fitness_data.csv`：压缩后 9.6 MB，解压后 114,809,583 字节

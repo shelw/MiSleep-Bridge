@@ -21,3 +21,16 @@ local.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Signing keys and credentials — never commit release keys or secrets
+*.jks
+*.p12
+*.pfx
+keystore/*.keystore
+!keystore/misleep-debug.keystore
+.env
+.env.*
+secrets.properties
+*.token
+token.txt
+*.log
