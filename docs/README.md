@@ -8,6 +8,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [RELEASE-0.15.0.md](RELEASE-0.15.0.md) | 0.15.0 Release 说明草稿 |
 | [PHASE15-FULL-UPGRADE-ROUND1.md](PHASE15-FULL-UPGRADE-ROUND1.md) | 0.15.0 全面升级：心率/运动云端同步、FDS 轨迹、跑道校准、UI、动效、Live Island、本地主库 |
 | [PHASE15-STABILITY-LIQUID-GLASS.md](PHASE15-STABILITY-LIQUID-GLASS.md) | 稳定性修复、Dock Liquid Glass 修复、运动导入与卡路里修复、Health Connect 路线权限修复 |
 | [PHASE14-REAL-SLEEP-SYNC.md](PHASE14-REAL-SLEEP-SYNC.md) | 真实小米云端 sleep → Health Connect 同步 |
