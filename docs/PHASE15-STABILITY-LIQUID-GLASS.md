@@ -1,5 +1,8 @@
 # Phase 15 — 稳定性修复与 Liquid Glass 专项修复
 
+> 历史记录：本文描述 0.15.0 的 Liquid Glass Dock 实现。0.15.1-local 已按用户决定移除
+> Liquid Glass（模糊、折射、半透明快照），改为不透明的原生底部导航；以下内容仅用于追溯。
+
 版本：`0.15.0-debug`（versionCode 18，未新增权限，未新增功能）
 范围：全项目 Bug 排查与修复、Dock Liquid Glass 修复、动画与生命周期修复。高德地图按此前要求继续暂缓。
 

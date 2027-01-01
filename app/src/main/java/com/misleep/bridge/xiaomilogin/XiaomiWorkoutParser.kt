@@ -14,6 +14,10 @@ data class WorkoutParseResult(
  * Parser for the real sport summaries returned by
  * /app/v1/data/get_sport_records_by_time.
  *
+ * Field aliases and the FDS eligibility rule follow the public Mi Fitness
+ * parser in ilyasaftr/better-mi-fitness-sync (MIT, Copyright (c) 2026 Ilyasa
+ * Fathur Rahman). See THIRD_PARTY_NOTICES.md at the repository root.
+ *
  * It accepts the verified field names used by the CN cloud client:
  * start_time, end_time, duration, distance, calories, avg_hrm / max_hrm /
  * min_hrm, steps, avg_pace, avg_cadence, elevation fields, timezone, did,

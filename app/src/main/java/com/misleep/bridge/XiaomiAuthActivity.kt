@@ -22,6 +22,7 @@ import com.misleep.bridge.auth.XiaomiAuthState
 import com.misleep.bridge.auth.userMessage
 import com.misleep.bridge.ui.Palette
 import com.misleep.bridge.ui.Motion
+import com.misleep.bridge.ui.UiTokens
 import com.misleep.bridge.ui.appText
 import com.misleep.bridge.ui.card
 import com.misleep.bridge.ui.dp
@@ -99,7 +100,7 @@ class XiaomiAuthActivity : Activity() {
                 marginStart = dp(8)
             }
         }
-        headerText.addView(appText("小米账号授权", 24f, palette.textPrimary, bold = true))
+        headerText.addView(appText("小米账号授权", UiTokens.Type.screenTitle, palette.textPrimary, bold = true))
         headerText.addView(appText("安全授权说明与风险知情确认", 12f, palette.textSecondary).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,

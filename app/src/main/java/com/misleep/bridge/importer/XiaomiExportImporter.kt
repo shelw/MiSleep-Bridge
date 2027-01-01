@@ -14,7 +14,15 @@ object XiaomiImportSummaryStore {
     private val gson = Gson()
 
     fun save(context: Context, summary: XiaomiImportSummary) {
-        File(context.filesDir, FILE_NAME).writeText(gson.toJson(summary))
+        val file = File(context.filesDir, FILE_NAME)
+        val temp = File(context.filesDir, "$FILE_NAME.tmp")
+        val json = gson.toJson(summary)
+        temp.writeText(json)
+        // Replace atomically so a crash cannot leave a half-written summary.
+        if (!temp.renameTo(file)) {
+            file.writeText(json)
+            temp.delete()
+        }
     }
 
     fun load(context: Context): XiaomiImportSummary? {
@@ -37,12 +45,24 @@ class XiaomiExportImporter(private val context: Context) {
 
     fun importArchive(uri: Uri, password: String, sourceName: String): XiaomiImportSummary {
         val tempZip = File(context.cacheDir, "mi_export_upload.zip")
-        val destination = File(context.filesDir, "mi_exports/current")
+        val base = File(context.filesDir, "mi_exports")
+        val destination = File(base, "current")
+        val staging = File(base, "staging")
+        val previous = File(base, "previous")
+        var rotated = false
         val passwordChars = password.toCharArray()
         try {
             copyUriToFile(uri, tempZip)
-            if (destination.exists()) destination.deleteRecursively()
-            if (!destination.mkdirs() && !destination.exists()) {
+            // Never delete the last good import before the new archive has
+            // been fully extracted and parsed. A wrong password or a corrupt
+            // ZIP must leave mi_exports/current untouched.
+            // If a previous crash happened between the two renames, restore
+            // the last good copy before starting a new import.
+            if (!destination.exists() && previous.exists()) {
+                previous.renameTo(destination)
+            }
+            if (staging.exists()) staging.deleteRecursively()
+            if (!staging.mkdirs() && !staging.exists()) {
                 throw XiaomiImportException("无法创建本地解包目录")
             }
 
@@ -75,24 +95,46 @@ class XiaomiExportImporter(private val context: Context) {
                 zip.setPassword(passwordChars)
             }
             try {
-                zip.extractAll(destination.absolutePath)
+                zip.extractAll(staging.absolutePath)
             } catch (t: ZipException) {
                 throw XiaomiImportException("解包失败：密码不正确或 ZIP 损坏", t)
             }
 
-            val summary = XiaomiFitnessCsvParser.parse(destination, sourceName)
+            val parsed = XiaomiFitnessCsvParser.parse(staging, sourceName)
+            val summary = parsed.copy(exportDirectory = destination.absolutePath)
+            // Rotate only after parse succeeds. Keep the previous import as a
+            // rollback copy; it is app-private cache, not a user health DB.
+            if (destination.exists()) {
+                if (previous.exists()) previous.deleteRecursively()
+                if (!destination.renameTo(previous)) {
+                    throw XiaomiImportException("无法保留上一次导入目录")
+                }
+            }
+            if (!staging.renameTo(destination)) {
+                if (previous.exists()) previous.renameTo(destination)
+                throw XiaomiImportException("无法启用新的导入目录")
+            }
+            rotated = true
             XiaomiImportSummaryStore.save(context, summary)
             return summary
         } catch (t: XiaomiImportException) {
-            if (destination.exists()) destination.deleteRecursively()
+            rollbackRotation(rotated, destination, previous)
+            runCatching { if (staging.exists()) staging.deleteRecursively() }
             throw t
         } catch (t: Throwable) {
-            if (destination.exists()) destination.deleteRecursively()
+            rollbackRotation(rotated, destination, previous)
+            runCatching { if (staging.exists()) staging.deleteRecursively() }
             throw XiaomiImportException("导入失败：${t.message ?: t.javaClass.simpleName}", t)
         } finally {
             passwordChars.fill('\u0000')
             tempZip.delete()
         }
+    }
+
+    private fun rollbackRotation(rotated: Boolean, destination: File, previous: File) {
+        if (!rotated) return
+        runCatching { if (destination.exists()) destination.deleteRecursively() }
+        runCatching { if (previous.exists()) previous.renameTo(destination) }
     }
 
     private fun copyUriToFile(uri: Uri, target: File) {

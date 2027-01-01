@@ -25,7 +25,7 @@ STORE_PASS="${STORE_PASS:-android}"
 KEY_PASS="${KEY_PASS:-android}"
 
 BUILD="$ROOT/build"
-OUT_APK="$BUILD/MiSleepBridge-0.15.0-debug.apk"
+OUT_APK="$BUILD/MiSleepBridge-0.15.1-local.apk"
 RES="$ROOT/app/src/main/res"
 GEN="$BUILD/gen"
 
@@ -101,6 +101,6 @@ sha256sum "$OUT_APK"
 
 SHARED="/sdcard/Download/DSH-Go"
 if [ -d "$SHARED" ]; then
-  cp "$OUT_APK" "$SHARED/MiSleepBridge-0.15.0-debug.apk"
-  echo "copied to $SHARED/MiSleepBridge-0.15.0-debug.apk"
+  cp "$OUT_APK" "$SHARED/MiSleepBridge-0.15.1-local.apk"
+  echo "copied to $SHARED/MiSleepBridge-0.15.1-local.apk"
 fi

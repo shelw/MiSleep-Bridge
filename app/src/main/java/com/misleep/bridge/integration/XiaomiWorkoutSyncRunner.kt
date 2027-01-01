@@ -15,6 +15,7 @@ import com.misleep.bridge.xiaomilogin.XiaomiSportGpsParser
 import com.misleep.bridge.xiaomilogin.XiaomiSportRecordRow
 import com.misleep.bridge.xiaomilogin.XiaomiWorkoutParser
 import java.io.File
+import java.security.MessageDigest
 import java.time.Instant
 
 /**
@@ -221,7 +222,11 @@ class XiaomiWorkoutSyncRunner(private val context: Context) {
                 }
                 val rawDir = File(context.filesDir, "raw_tracks")
                 if (!rawDir.exists()) rawDir.mkdirs()
-                val rawFile = File(rawDir, "gps_${ts}_${proto}_${sid.hashCode()}.bin")
+                // Content-addressed name: a revised cloud track never
+                // overwrites the previously saved raw GNSS bytes.
+                val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
+                val contentTag = digest.take(4).joinToString("") { "%02x".format(it.toInt() and 0xFF) }
+                val rawFile = File(rawDir, "gps_${ts}_${proto}_${sid.hashCode()}_$contentTag.bin")
                 rawFile.writeBytes(bytes)
                 val points = XiaomiSportGpsParser.parsePoints(bytes)
                 if (points.isEmpty()) {

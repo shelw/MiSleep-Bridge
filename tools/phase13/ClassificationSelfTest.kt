@@ -22,8 +22,11 @@ import java.time.ZoneOffset
  */
 fun main() {
     val at = Instant.parse("2026-12-20T08:00:00Z")
-    val baseStart = Instant.parse("2026-12-19T23:30:00Z")
-    val baseEnd = Instant.parse("2026-12-20T07:00:00Z")
+    // 23:30 -> 07:00 local time at UTC+08:00: the session must cross the
+    // local midnight boundary. The previous UTC-based fixture (23:30Z ->
+    // 07:00Z) actually mapped to 07:30 -> 15:00 on the same local day.
+    val baseStart = Instant.parse("2026-12-19T15:30:00Z")
+    val baseEnd = Instant.parse("2026-12-19T23:00:00Z")
     val origin = """{"synthetic":true,"raw":"must-not-change"}"""
 
     fun input(

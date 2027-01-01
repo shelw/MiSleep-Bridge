@@ -20,6 +20,10 @@ import java.util.Locale
 /**
  * Independent Xiaomi Passport QR login and read-only data feasibility probe.
  *
+ * Portions of the QR-login, RC4 request-signing and health API request flow
+ * are adapted from OhiyoX/xiaomi-health-connect-bridge (MIT, Copyright (c)
+ * 2026 OhiyoX). See THIRD_PARTY_NOTICES.md at the repository root.
+ *
  * All endpoints are HTTPS and host-allowlisted. The client never reads cookies
  * from another app, never injects JavaScript, never asks for a password or
  * verification code, and never sends credentials to an unknown domain.

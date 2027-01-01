@@ -17,6 +17,33 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.misleep.bridge.R
 
+/**
+ * Shared visual tokens. New screens should use these instead of ad-hoc
+ * spacing/radius values; the card helper below normalises legacy radii so
+ * older screens converge on the same shape without a risky full rewrite.
+ */
+object UiTokens {
+    object Space {
+        const val screenH = 20
+        const val screenTop = 16
+        const val cardGap = 14
+        const val cardPadding = 16
+    }
+
+    object Radius {
+        const val card = 24
+        const val small = 16
+        const val pill = 28
+    }
+
+    object Type {
+        const val screenTitle = 24f
+        const val sectionTitle = 16f
+        const val body = 13f
+        const val caption = 11.5f
+    }
+}
+
 class Palette(private val context: Context) {
     val isNight: Boolean =
         (context.resources.configuration.uiMode and
@@ -218,10 +245,13 @@ fun Context.card(
     color: Int? = null
 ): LinearLayout = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
-    setPadding(dp(paddingDp), dp(paddingDp), dp(paddingDp), dp(paddingDp))
+    // All cards share one radius. Compact cards keep their smaller padding.
+    val radius = UiTokens.Radius.card
+    val padding = paddingDp.coerceIn(14, 18)
+    setPadding(dp(padding), dp(padding), dp(padding), dp(padding))
     background = roundedBg(
         color ?: palette.surface,
-        radiusDp,
+        radius,
         withAlpha(palette.outlineVariant, 0x66)
     )
 }
@@ -232,7 +262,7 @@ fun Context.sectionTitle(text: String, iconRes: Int, palette: Palette): LinearLa
         gravity = Gravity.CENTER_VERTICAL
         val icon = iconView(iconRes, 20, palette.primary)
         addView(icon)
-        val label = appText(text, 17f, palette.textPrimary, medium = true)
+        val label = appText(text, UiTokens.Type.sectionTitle, palette.textPrimary, medium = true)
         label.layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
             ViewGroup.LayoutParams.WRAP_CONTENT

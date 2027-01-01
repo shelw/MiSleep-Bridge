@@ -17,6 +17,10 @@ import javax.crypto.spec.SecretKeySpec
 /**
  * FDS presigned download support for Xiaomi sport GPS/record objects.
  *
+ * The FDS key-material layout and AES-CBC object decryption follow the public
+ * Mi Fitness parser in ilyasaftr/better-mi-fitness-sync (MIT, Copyright (c)
+ * 2026 Ilyasa Fathur Rahman). See THIRD_PARTY_NOTICES.md at the repository root.
+ *
  * The Xiaomi health API only returns a short-lived HTTPS URL. This client
  * accepts the URL only when its host is still under the existing Xiaomi health
  * domain allowlist. If a regional/OSS host is observed later, it must be
@@ -165,12 +169,18 @@ class XiaomiFdsClient(private val passport: XiaomiPassportClient) {
             throw XiaomiLoginException("FDS 只允许 HTTPS")
         }
         // The URL is a short-lived presigned object URL returned by the
-        // authenticated Xiaomi health API. It may point at Xiaomi's object
-        // storage/CDN rather than hlth.io.mi.com, so only the scheme and a
-        // valid host are required. No cookies or account headers are sent on
-        // this download.
-        if (uri.host.isNullOrBlank()) {
-            throw XiaomiLoginException("FDS 地址缺少主机名")
+        // authenticated Xiaomi health API. It may point at Xiaomi's FDS object
+        // storage rather than hlth.io.mi.com, so allow only Xiaomi-owned FDS
+        // hosts. No cookies or account headers are sent on this download.
+        val host = uri.host.orEmpty().lowercase(java.util.Locale.US)
+        val allowed = host == "hlth.io.mi.com" ||
+            host.endsWith(".hlth.io.mi.com") ||
+            host == "fds.api.xiaomi.com" ||
+            host.endsWith(".fds.api.xiaomi.com") ||
+            host == "fds.api.mi.com" ||
+            host.endsWith(".fds.api.mi.com")
+        if (host.isBlank() || !allowed) {
+            throw XiaomiLoginException("FDS 地址不在允许的小米域名内")
         }
     }
 

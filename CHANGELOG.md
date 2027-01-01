@@ -2,6 +2,37 @@
 
 MiSleep Bridge 的版本变更记录。更详细的技术报告见 `docs/`。
 
+## 0.15.1-local (versionCode 19，未发布)
+
+本地审计与安全整改构建；不推送、不发布、不改变核心健康数据模型。
+
+### UI
+
+- **移除 Liquid Glass**：删除 `ui/GlassDock.kt` 的模糊快照、半透明材质、高光描边与
+  `RenderEffect`；新增不透明的原生风格 `ui/BottomNavDock.kt`（顶部 1dp 分隔线、选中指示器、
+  图标/文字选中态、有限动效）。
+- 新增 `UiTokens` 间距/圆角/字号规范；卡片圆角统一为 24dp，页面水平/顶部间距统一；
+  主页面切换改为短交叉淡入，移除 Dock 背景截图与滚动监听，移除未使用的 `NavItem`。
+
+### 数据安全与稳定性
+
+- ZIP 导入改为“临时目录解包 → 解析成功 → 切换当前目录”，并保留上一份导入目录作为回滚副本；
+  密码错误、ZIP 损坏或解析失败不再删除上一份导入。
+- FDS 下载地址增加小米域名白名单：`hlth.io.mi.com` 及子域、`*.fds.api.xiaomi.com`、
+  `*.fds.api.mi.com`；每次重定向都校验，仍不发送 Cookie/账号头。
+
+### 许可证与文档
+
+- 新增 `THIRD_PARTY_NOTICES.md`，记录 OhiyoX/xiaomi-health-connect-bridge 与
+  ilyasaftr/better-mi-fitness-sync 的 MIT 许可与适配文件，以及 Gson、zip4j、AndroidX、
+  Kotlin、Guava 等依赖许可证。
+- 在 `XiaomiPassportClient.kt`、`XiaomiCloudSleepParser.kt`、`XiaomiHeartRateParser.kt`、
+  `XiaomiWorkoutParser.kt`、`XiaomiFdsClient.kt` 补充来源说明。
+- README 以当前代码为准重写状态表：移除 Liquid Glass 描述，明确 0–3 秒实时心率桥接、
+  地图截图跑道校准、全量云端历史为未实现/计划中；补充实时性边界、项目定位与文档链接。
+- 新增 `docs/ARCHITECTURE.md`、`docs/LOCAL-AUDIT-0.15.1.md`、
+  `docs/TRACK-CALIBRATION-ARCHITECTURE.md`；版本号更新为 `0.15.1-local` / versionCode 19。
+
 ## 0.15.0 (versionCode 18)
 
 全面升级第一轮 + 稳定性修复。
@@ -23,7 +54,7 @@ MiSleep Bridge 的版本变更记录。更详细的技术报告见 `docs/`。
 - **ZIP 历史心率/运动导入**：已解包导出主表的 `heart_rate` / `single_heart_rate` 行与
   `hlth_center_sport_record.csv` 写入本地主库。
 - **UI**：五入口导航“首页｜健康｜运动｜数据｜我的”；仅底部 Dock 使用 Liquid Glass
-  （Android 12+ 模糊快照 + 半透明材质，低版本半透明底色）；统一深浅主题；统一动效并尊重系统
+  （Android 12+ 模糊快照 + 半透明材质，低版本半透明底色；**0.15.1-local 已移除**）；统一深浅主题；统一动效并尊重系统
   “减少动态效果”。
 - **Live Island**：App 内动态胶囊 + 原生通知联动；Android 16+ Live Updates（实时动态）；
   小米超级岛客户端参数（`miui.focus.param`）；点击通知回到对应页面。
@@ -34,7 +65,7 @@ MiSleep Bridge 的版本变更记录。更详细的技术报告见 `docs/`。
 - 运动写入 Health Connect 缺少 `WRITE_EXERCISE_ROUTE` 导致 `SecurityException`；新增权限申请与
   无路线摘要降级写入。
 - ZIP 导入运动记录未写入本地主库；卡路里字段 `total_cal` / `calories` key / `rise_height` 兼容。
-- Dock Liquid Glass 模糊不可见、低版本重影、滚动重复建 Bitmap、切页残影。
+- Dock Liquid Glass 模糊不可见、低版本重影、滚动重复建 Bitmap、切页残影（0.15.1-local 改为原生底部导航）。
 - 生命周期/线程问题：心率轮询线程泄漏、Live Island 动画竞争、后台回调更新已销毁界面等。
 
 ### 权限

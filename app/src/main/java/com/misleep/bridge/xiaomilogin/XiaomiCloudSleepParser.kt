@@ -14,6 +14,10 @@ import java.time.ZoneOffset
 /**
  * Converts real Xiaomi sleep rows into the source-independent core model.
  *
+ * The segment_details/phone-stream handling follows the public Mi Fitness
+ * parser in ilyasaftr/better-mi-fitness-sync (MIT, Copyright (c) 2026 Ilyasa
+ * Fathur Rahman). See THIRD_PARTY_NOTICES.md at the repository root.
+ *
  * The parser is deliberately conservative:
  *  - unknown sleep states (including state 6) are skipped, never guessed;
  *  - stages outside the reported session are skipped;

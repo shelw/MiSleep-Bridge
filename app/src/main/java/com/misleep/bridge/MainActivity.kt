@@ -10,15 +10,12 @@ import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.provider.Settings
 import android.text.InputType
 import android.util.Log
@@ -65,7 +62,8 @@ import com.misleep.bridge.integration.XiaomiSleepSyncRunner
 import com.misleep.bridge.integration.XiaomiWorkoutSyncRunner
 import com.misleep.bridge.xiaomilogin.CookieSessionManager
 import com.misleep.bridge.ui.Palette
-import com.misleep.bridge.ui.GlassDock
+import com.misleep.bridge.ui.BottomNavDock
+import com.misleep.bridge.ui.UiTokens
 import com.misleep.bridge.ui.HealthChartPoint
 import com.misleep.bridge.ui.HealthLineChartView
 import com.misleep.bridge.ui.LiveIslandView
@@ -127,18 +125,11 @@ class MainActivity : Activity() {
 
     private enum class PendingAction { NONE, RUN_SYNC, MANAGE_PERMISSIONS, FULL_DIAGNOSTIC, WRITE_WORKOUTS }
 
-    private data class NavItem(
-        val container: LinearLayout,
-        val icon: ImageView,
-        val label: TextView,
-        val indicator: View
-    )
-
     private lateinit var prefs: SharedPreferences
     private lateinit var palette: Palette
     private lateinit var historyStore: SyncHistoryStore
     private lateinit var contentContainer: FrameLayout
-    private lateinit var dock: GlassDock
+    private lateinit var dock: BottomNavDock
     private lateinit var liveIsland: LiveIslandView
     private lateinit var liveNotification: LiveNotification
     private lateinit var snackbar: TextView
@@ -162,9 +153,6 @@ class MainActivity : Activity() {
     private var heartRateStatusText: TextView? = null
     private var heartRateChartContainer: LinearLayout? = null
     private var lastHeartRateBpm: Int? = null
-    private val dockBackdropHandler = Handler(Looper.getMainLooper())
-    private var dockBackdropRunnable: Runnable? = null
-    private var dockBackdropBitmap: Bitmap? = null
     private var activityResumed = false
     private var pendingExportJson: String? = null
     private var bleManager: BleHeartRateManager? = null
@@ -203,12 +191,9 @@ class MainActivity : Activity() {
             dock,
             FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(76)
+                dp(68)
             ).apply {
                 gravity = Gravity.BOTTOM
-                leftMargin = dp(12)
-                rightMargin = dp(12)
-                bottomMargin = dp(10)
             }
         )
 
@@ -227,7 +212,7 @@ class MainActivity : Activity() {
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply {
                 gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-                bottomMargin = dp(96)
+                bottomMargin = dp(84)
                 leftMargin = dp(20)
                 rightMargin = dp(20)
             }
@@ -318,7 +303,6 @@ class MainActivity : Activity() {
         super.onResume()
         activityResumed = true
         if (heartRatePolling) startHeartRateMonitor()
-        scheduleDockBackdrop()
     }
 
     override fun onPause() {
@@ -341,10 +325,6 @@ class MainActivity : Activity() {
         bleManager = null
         heartRateMonitor?.stop()
         heartRateMonitor = null
-        dockBackdropHandler.removeCallbacksAndMessages(null)
-        dockBackdropRunnable = null
-        dock.clearBackdrop()
-        dockBackdropBitmap = null
         super.onDestroy()
     }
 
@@ -374,50 +354,6 @@ class MainActivity : Activity() {
     private fun stopHeartRateMonitor() {
         heartRateMonitor?.stop()
         heartRateMonitor = null
-    }
-
-    private fun scheduleDockBackdrop(delayMs: Long = 120L) {
-        if (Build.VERSION.SDK_INT < 31 || Motion.reducedMotion(this)) return
-        dockBackdropRunnable?.let { dockBackdropHandler.removeCallbacks(it) }
-        val runnable = Runnable {
-            dockBackdropRunnable = null
-            captureDockBackdrop()
-        }
-        dockBackdropRunnable = runnable
-        dockBackdropHandler.postDelayed(runnable, delayMs)
-    }
-
-    private fun captureDockBackdrop() {
-        if (Build.VERSION.SDK_INT < 31) return
-        val width = contentContainer.width
-        val height = dock.height
-        val top = dock.top
-        if (width <= 0 || height <= 0 || top < 0) return
-        // Reuse one bitmap across scroll/tab updates: allocating a full-width
-        // bitmap on every scroll settle caused GC churn and dropped frames.
-        val existing = dockBackdropBitmap
-        val bitmap = if (existing != null && !existing.isRecycled &&
-            existing.width == width && existing.height == height
-        ) {
-            existing
-        } else {
-            val fresh = runCatching {
-                Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-            }.getOrNull() ?: return
-            if (existing != null && !existing.isRecycled) runCatching { existing.recycle() }
-            dockBackdropBitmap = fresh
-            fresh
-        }
-        val drawn = runCatching {
-            val canvas = Canvas(bitmap)
-            canvas.drawColor(Color.TRANSPARENT, android.graphics.PorterDuff.Mode.CLEAR)
-            canvas.save()
-            canvas.translate(0f, -top.toFloat())
-            contentContainer.draw(canvas)
-            canvas.restore()
-            true
-        }.getOrDefault(false)
-        if (drawn) dock.setBackdrop(bitmap)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -513,7 +449,7 @@ class MainActivity : Activity() {
         window.decorView.systemUiVisibility = flags
     }
 
-    private fun buildBottomNav(): GlassDock {
+    private fun buildBottomNav(): BottomNavDock {
         val labels = listOf("首页", "健康", "运动", "数据", "我的")
         val icons = listOf(
             R.drawable.ic_home,
@@ -522,7 +458,7 @@ class MainActivity : Activity() {
             R.drawable.ic_layers,
             R.drawable.ic_settings
         )
-        return GlassDock(this, palette, labels, icons) { index ->
+        return BottomNavDock(this, palette, labels, icons) { index ->
             selectTab(index)
         }
     }
@@ -533,9 +469,6 @@ class MainActivity : Activity() {
         if (save) prefs.edit().putInt(KEY_TAB, tab).apply()
         sleepListContainer = null
         dock.setSelected(tab, true)
-        // Drop the old snapshot immediately so the Dock cannot show the
-        // previous page's blurred content during the fade-in (ghosting).
-        dock.clearBackdrop()
 
         val page: View = try {
             when (tab) {
@@ -551,18 +484,29 @@ class MainActivity : Activity() {
             Log.e(TAG, "build page $tab failed", t)
             buildPageErrorPage(tab, t)
         }
-        contentContainer.removeAllViews()
+        val previous = contentContainer.getChildAt(0)
         contentContainer.addView(page, FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
         ))
-        Motion.fadeIn(page, this, 220L, dp(8).toFloat())
-        if (page is ScrollView) {
-            page.setOnScrollChangeListener { _, _, _, _, _ -> scheduleDockBackdrop() }
+        if (Motion.reducedMotion(this)) {
+            for (i in contentContainer.childCount - 1 downTo 0) {
+                val child = contentContainer.getChildAt(i)
+                if (child !== page) contentContainer.removeViewAt(i)
+            }
+            page.alpha = 1f
+            page.translationY = 0f
+        } else {
+            page.alpha = 0f
+            page.translationY = dp(6).toFloat()
+            previous?.let { old ->
+                old.isEnabled = false
+                old.animate().alpha(0f).setDuration(140L).withEndAction {
+                    contentContainer.removeView(old)
+                }.start()
+            }
+            page.animate().alpha(1f).translationY(0f).setDuration(220L).start()
         }
-        // Capture after the 220 ms fade-in so the snapshot is not taken from
-        // a translated (mid-animation) page.
-        scheduleDockBackdrop(280L)
         // Foreground heart-rate polling is tied to the Activity lifecycle, not
         // to one tab, so switching pages never interrupts it.
         if (activityResumed && heartRatePolling) startHeartRateMonitor()
@@ -597,7 +541,12 @@ class MainActivity : Activity() {
     private fun pageShell(): Pair<ScrollView, LinearLayout> {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(14), dp(20), dp(122))
+            setPadding(
+                dp(UiTokens.Space.screenH),
+                dp(UiTokens.Space.screenTop),
+                dp(UiTokens.Space.screenH),
+                dp(96)
+            )
         }
         val scroll = ScrollView(this).apply {
             isFillViewport = true
@@ -608,7 +557,7 @@ class MainActivity : Activity() {
         return scroll to root
     }
 
-    private fun addCard(parent: LinearLayout, view: View, bottomMarginDp: Int = 16) {
+    private fun addCard(parent: LinearLayout, view: View, bottomMarginDp: Int = UiTokens.Space.cardGap) {
         parent.addView(
             view,
             LinearLayout.LayoutParams(
@@ -634,7 +583,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
-        textColumn.addView(appText(title, 26f, palette.textPrimary, bold = true))
+        textColumn.addView(appText(title, UiTokens.Type.screenTitle, palette.textPrimary, bold = true))
         textColumn.addView(appText(subtitle, 13f, palette.textSecondary, lineSpacing = 1.25f).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -1290,7 +1239,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        header.addView(sectionTitle("实时心率", R.drawable.ic_health, palette), LinearLayout.LayoutParams(
+        header.addView(sectionTitle("最近心率", R.drawable.ic_health, palette), LinearLayout.LayoutParams(
             0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f
         ))
         header.addView(compactPill(
@@ -4572,7 +4521,7 @@ class MainActivity : Activity() {
     }
 
     private fun versionName(): String = try {
-        packageManager.getPackageInfo(packageName, 0).versionName ?: "0.8.0-debug"
+        packageManager.getPackageInfo(packageName, 0).versionName ?: "0.15.1-local"
     } catch (_: Throwable) {
         "0.8.0-debug"
     }

@@ -32,6 +32,7 @@ import com.misleep.bridge.data.SyncHistoryStore
 import com.misleep.bridge.importer.XiaomiImportSummaryStore
 import com.misleep.bridge.ui.Palette
 import com.misleep.bridge.ui.Motion
+import com.misleep.bridge.ui.UiTokens
 import com.misleep.bridge.ui.appText
 import com.misleep.bridge.ui.card
 import com.misleep.bridge.ui.chip
@@ -105,7 +106,7 @@ class DataCenterActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(palette.background)
-            setPadding(dp(18), dp(12), dp(18), 0)
+            setPadding(dp(UiTokens.Space.screenH), dp(UiTokens.Space.screenTop), dp(UiTokens.Space.screenH), 0)
         }
         root.addView(buildHeader())
         root.addView(buildTabs())
@@ -166,7 +167,7 @@ class DataCenterActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                 .apply { marginStart = dp(8) }
         }
-        column.addView(appText("数据中心", 25f, palette.textPrimary, bold = true))
+        column.addView(appText("数据中心", UiTokens.Type.screenTitle, palette.textPrimary, bold = true))
         column.addView(appText("小米运动健康 · Health Connect", 11.5f, palette.textSecondary).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,

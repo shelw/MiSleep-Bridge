@@ -24,6 +24,7 @@ import com.misleep.bridge.importer.XiaomiExportSportImporter
 import com.misleep.bridge.data.SyncHistoryStore
 import com.misleep.bridge.ui.Palette
 import com.misleep.bridge.ui.Motion
+import com.misleep.bridge.ui.UiTokens
 import com.misleep.bridge.ui.appText
 import com.misleep.bridge.ui.card
 import com.misleep.bridge.ui.dp
@@ -95,7 +96,7 @@ class ImportActivity : Activity() {
                 marginStart = dp(8)
             }
         }
-        headerText.addView(appText("导入小米导出", 24f, palette.textPrimary, bold = true))
+        headerText.addView(appText("导入小米导出", UiTokens.Type.screenTitle, palette.textPrimary, bold = true))
         headerText.addView(appText("本地解包并显示全部文件与健康数据", 12f, palette.textSecondary).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,

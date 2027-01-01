@@ -20,6 +20,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import com.misleep.bridge.ui.Palette
+import com.misleep.bridge.ui.UiTokens
 import com.misleep.bridge.ui.Motion
 import com.misleep.bridge.ui.appText
 import com.misleep.bridge.ui.card
@@ -100,7 +101,7 @@ class XiaomiLoginActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(palette.background)
-            setPadding(dp(20), dp(14), dp(20), 0)
+            setPadding(dp(UiTokens.Space.screenH), dp(UiTokens.Space.screenTop), dp(UiTokens.Space.screenH), 0)
         }
         root.addView(buildHeader())
         body = FrameLayout(this).apply {
@@ -144,7 +145,7 @@ class XiaomiLoginActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                 .apply { marginStart = dp(8) }
         }
-        text.addView(appText("小米账号独立登录", 23f, palette.textPrimary, bold = true))
+        text.addView(appText("小米账号独立登录", UiTokens.Type.screenTitle, palette.textPrimary, bold = true))
         text.addView(appText("非官方数据接入探索 · 独立会话", 12f, palette.textSecondary).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,

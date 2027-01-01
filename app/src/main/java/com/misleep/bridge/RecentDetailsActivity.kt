@@ -25,6 +25,7 @@ import com.misleep.bridge.ui.Motion
 import com.misleep.bridge.ui.HealthChartPoint
 import com.misleep.bridge.ui.HealthLineChartView
 import com.misleep.bridge.ui.Palette
+import com.misleep.bridge.ui.UiTokens
 import com.misleep.bridge.ui.appText
 import com.misleep.bridge.ui.card
 import com.misleep.bridge.ui.chip
@@ -79,7 +80,7 @@ class RecentDetailsActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(palette.background)
-            setPadding(dp(20), dp(14), dp(20), 0)
+            setPadding(dp(UiTokens.Space.screenH), dp(UiTokens.Space.screenTop), dp(UiTokens.Space.screenH), 0)
         }
         root.addView(buildHeader())
         tabRow = LinearLayout(this).apply {
@@ -145,7 +146,7 @@ class RecentDetailsActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                 .apply { marginStart = dp(8) }
         }
-        column.addView(appText("近7天数据详情", 24f, palette.textPrimary, bold = true))
+        column.addView(appText("近7天数据详情", UiTokens.Type.screenTitle, palette.textPrimary, bold = true))
         subtitle = appText("读取本地小米导出", 12f, palette.textSecondary).apply {
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,

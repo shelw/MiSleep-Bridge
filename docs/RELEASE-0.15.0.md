@@ -1,5 +1,8 @@
 # MiSleep Bridge 0.15.0
 
+> 历史发布说明草稿（0.15.0）。当前本地整改构建为 `0.15.1-local`（versionCode 19），
+> 尚未发布；0.15.1-local 已移除 Liquid Glass Dock 并调整 FDS 域名策略。
+
 `versionCode 18` · `0.15.0-debug` · 2026-12-31
 
 > 这是首个公开的 0.15.0 构建，使用**公开的调试签名**（`keystore/misleep-debug.keystore`）。

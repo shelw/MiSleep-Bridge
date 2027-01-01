@@ -13,6 +13,10 @@ data class HeartRateParseResult(
 /**
  * Real heart_rate / single_heart_rate parser.
  *
+ * The phone-mirror SID preference follows the public Mi Fitness parser in
+ * ilyasaftr/better-mi-fitness-sync (MIT, Copyright (c) 2026 Ilyasa Fathur
+ * Rahman). See THIRD_PARTY_NOTICES.md at the repository root.
+ *
  * Mi stores `bpm` (older rows may use `hr`) and an optional timezone in
  * 15-minute units. Only physically plausible values are accepted; the raw
  * value JSON is retained for every accepted row. Phone mirror rows are kept
